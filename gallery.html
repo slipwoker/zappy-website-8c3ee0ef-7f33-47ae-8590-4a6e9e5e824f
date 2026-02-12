@@ -1,0 +1,656 @@
+<!DOCTYPE html><html lang="en" dir="ltr" data-zappy-site-type="ecommerce"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gallery - السيد الاغضل</title>
+  <meta name="description" content="Gallery - السيد الاغضل provides professional events management services. Specializing in salesforce birthday reminder.">
+  <meta name="keywords" content="salesforce birthday reminder, birthday reminder app for teens, how to remember friends birthdays, never miss a birthday again app">
+  <meta name="robots" content="index, follow">
+  
+  <meta property="og:title" content="Gallery - السيد الاغضل">
+  <meta property="og:description" content="Gallery - السيد الاغضل provides professional events management services. Specializing in salesforce birthday reminder.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="en_US">
+  
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Gallery - السيد الاغضل">
+  <meta name="twitter:description" content="Gallery - السيد الاغضل provides professional events management services. Specializing in salesforce birthday reminder.">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Favicons -->
+    <link rel="icon" type="image/x-icon" href="/assets/favicon.ico">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16x16.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="48x48" href="/assets/favicon-48x48.png">
+    <link rel="icon" type="image/png" sizes="192x192" href="/assets/favicon-192x192.png">
+    <link rel="icon" type="image/png" sizes="512x512" href="/assets/favicon-512x512.png">
+    <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+    <!-- Cookie Consent -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/vanilla-cookieconsent@3/dist/cookieconsent.css" />
+    <script src="https://cdn.jsdelivr.net/npm/vanilla-cookieconsent@3/dist/cookieconsent.umd.js"></script>
+    <!-- Mickidum Accessibility Toolbar -->
+    <script src="https://cdn.jsdelivr.net/gh/mickidum/acc_toolbar/acctoolbar/acctoolbar.min.js"></script>
+<!-- Zappy Analytics -->
+<script>
+(function() {
+  'use strict';
+  
+  // Configuration
+  var config = {
+    websiteId: '8c3ee0ef-7f33-47ae-8590-4a6e9e5e824f',
+    apiUrl: 'https://api.zappy5.com/api/analytics/track',
+    sessionDuration: 30 * 60 * 1000, // 30 minutes
+    visitorDuration: 30 * 24 * 60 * 60 * 1000, // 30 days
+    trackPageViews: true,
+    trackClicks: true,
+    trackFormSubmissions: true
+  };
+  
+  // Generate or retrieve persistent visitor ID (30 days)
+  function getVisitorId() {
+    var visitorKey = 'zappy_visitor_' + config.websiteId;
+    var visitor = null;
+    
+    try {
+      visitor = localStorage.getItem(visitorKey);
+      if (visitor) {
+        var visitorData = JSON.parse(visitor);
+        var now = Date.now();
+        
+        // Check if visitor ID is still valid (30 days)
+        if (now - visitorData.created < config.visitorDuration) {
+          // Update last seen timestamp
+          visitorData.lastSeen = now;
+          localStorage.setItem(visitorKey, JSON.stringify(visitorData));
+          return visitorData.id;
+        }
+      }
+    } catch (e) {
+      console.warn('Zappy Analytics: LocalStorage not available');
+    }
+    
+    // Generate new visitor ID
+    var newVisitorId = 'zv_' + Date.now() + '_' + Math.random().toString(36).substr(2, 9);
+    
+    try {
+      localStorage.setItem(visitorKey, JSON.stringify({
+        id: newVisitorId,
+        created: Date.now(),
+        lastSeen: Date.now()
+      }));
+    } catch (e) {
+      // Continue without local storage
+    }
+    
+    return newVisitorId;
+  }
+  
+  // Generate or retrieve session ID (30 minutes)
+  function getSessionId() {
+    var sessionKey = 'zappy_session_' + config.websiteId;
+    var session = null;
+    
+    try {
+      session = sessionStorage.getItem(sessionKey);
+      if (session) {
+        var sessionData = JSON.parse(session);
+        var now = Date.now();
+        
+        // Check if session is still valid
+        if (now - sessionData.timestamp < config.sessionDuration) {
+          // Update timestamp
+          sessionData.timestamp = now;
+          sessionStorage.setItem(sessionKey, JSON.stringify(sessionData));
+          return sessionData.id;
+        }
+      }
+    } catch (e) {
+      console.warn('Zappy Analytics: SessionStorage not available');
+    }
+    
+    // Generate new session ID
+    var newSessionId = 'zs_' + Date.now() + '_' + Math.random().toString(36).substr(2, 9);
+    
+    try {
+      sessionStorage.setItem(sessionKey, JSON.stringify({
+        id: newSessionId,
+        timestamp: Date.now()
+      }));
+    } catch (e) {
+      // Continue without session storage
+    }
+    
+    return newSessionId;
+  }
+  
+  var visitorId = getVisitorId();
+  var sessionId = getSessionId();
+  
+  // Track an event
+  function trackEvent(eventType, data) {
+    data = data || {};
+    
+    var eventData = {
+      website_id: config.websiteId,
+      event_type: eventType,
+      page_path: window.location.pathname,
+      referrer: document.referrer || 'direct',
+      visitor_id: visitorId,
+      session_id: sessionId,
+      metadata: data
+    };
+    
+    // Use sendBeacon if available (better for page unload events)
+    if (navigator.sendBeacon) {
+      var blob = new Blob([JSON.stringify(eventData)], { type: 'application/json' });
+      navigator.sendBeacon(config.apiUrl, blob);
+    } else {
+      // Fallback to fetch
+      fetch(config.apiUrl, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify(eventData),
+        keepalive: true
+      }).catch(function(error) {
+        console.warn('Zappy Analytics: Failed to track event', error);
+      });
+    }
+  }
+  
+  // Track page view
+  if (config.trackPageViews) {
+    trackEvent('pageview', {
+      title: document.title,
+      url: window.location.href
+    });
+  }
+  
+  // Track clicks on important elements
+  if (config.trackClicks) {
+    document.addEventListener('click', function(e) {
+      var target = e.target;
+      
+      // Track button clicks (counted as actions)
+      if (target.tagName === 'BUTTON' || target.closest('button')) {
+        var button = target.tagName === 'BUTTON' ? target : target.closest('button');
+        trackEvent('click', {
+          element: 'button',
+          text: button.textContent.trim().substring(0, 100),
+          id: button.id || null,
+          class: button.className || null
+        });
+      }
+      
+      // Track link clicks (navigation - not counted as actions)
+      else if (target.tagName === 'A' || target.closest('a')) {
+        var link = target.tagName === 'A' ? target : target.closest('a');
+        trackEvent('navigation', {
+          element: 'link',
+          text: link.textContent.trim().substring(0, 100),
+          href: link.href,
+          external: link.hostname !== window.location.hostname
+        });
+      }
+    }, true);
+  }
+  
+  // Track form submissions
+  if (config.trackFormSubmissions) {
+    document.addEventListener('submit', function(e) {
+      var form = e.target;
+      
+      trackEvent('form_submit', {
+        form_id: form.id || null,
+        form_name: form.name || null,
+        form_action: form.action || null,
+        form_method: form.method || 'GET'
+      });
+    }, true);
+  }
+  
+  // Track time on page (send on page unload)
+  var pageLoadTime = Date.now();
+  
+  window.addEventListener('beforeunload', function() {
+    var timeOnPage = Math.floor((Date.now() - pageLoadTime) / 1000); // in seconds
+    
+    trackEvent('page_unload', {
+      time_on_page: timeOnPage,
+      page_path: window.location.pathname
+    });
+  });
+  
+  // Expose tracking function globally for custom events
+  window.zappyAnalytics = {
+    track: trackEvent,
+    getVisitorId: function() { return visitorId; },
+    getSessionId: function() { return sessionId; }
+  };
+  
+})();
+</script>
+<!-- End Zappy Analytics -->
+
+    <style id="zappy-dropdown-submenu-styles">
+      /* ========== DESKTOP DROPDOWN SUBMENU STYLES ========== */
+      /* Base styles for dropdown submenus - parent must be positioned */
+      .nav-menu li:has(.sub-menu), nav li:has(.sub-menu), .navbar li:has(.sub-menu), #navMenu li:has(.sub-menu) { position: relative; }
+      /* Submenu base - hidden by default */
+      .nav-menu .sub-menu, nav .sub-menu, .navbar .sub-menu, #navMenu .sub-menu { display: block !important; position: absolute !important; top: 100%; left: 0; min-width: 220px; background: white; border-radius: 8px; box-shadow: 0 8px 25px rgba(0,0,0,0.15); padding: 8px 0; opacity: 0; visibility: hidden; transform: translateY(10px); transition: all 0.3s ease; z-index: 1000; list-style: none; pointer-events: none; }
+      /* CRITICAL: Desktop hover styles to show dropdown */
+      .nav-menu li:hover > .sub-menu, nav li:hover > .sub-menu, .navbar li:hover > .sub-menu, #navMenu li:hover > .sub-menu { opacity: 1 !important; visibility: visible !important; transform: translateY(0) !important; pointer-events: auto !important; }
+      /* Submenu item styling */
+      .sub-menu li { list-style: none; margin: 0; padding: 0; }
+      .sub-menu a { display: block !important; padding: 10px 16px !important; color: #333 !important; font-weight: 500; text-decoration: none; white-space: nowrap; transition: background-color 0.2s; }
+      .sub-menu a:hover { background-color: #f5f5f5; }
+      /* RTL (Hebrew/Arabic) dropdown positioning */
+      [dir="rtl"] .nav-menu .sub-menu, [dir="rtl"] nav .sub-menu, [dir="rtl"] .navbar .sub-menu, html[lang="he"] .nav-menu .sub-menu, html[lang="he"] nav .sub-menu, html[lang="he"] .navbar .sub-menu, html[lang="ar"] .nav-menu .sub-menu, html[lang="ar"] nav .sub-menu, html[lang="ar"] .navbar .sub-menu { left: auto !important; right: 0 !important; }
+      /* Hide empty dropdown menus */
+      .sub-menu:empty, .sub-menu:not(:has(li:not(.zappy-hidden-menu-item))), .sub-menu:not(:has(li)) { display: none !important; opacity: 0 !important; visibility: hidden !important; pointer-events: none !important; }
+      /* Desktop: show submenu on Menu Group hover */
+      li:has(.menu-group-title):hover > .sub-menu { opacity: 1 !important; visibility: visible !important; transform: translateY(0) !important; pointer-events: auto !important; }
+      /* Menu Group title styling */
+      .nav-menu > li > .menu-group-title, #navMenu > li > .menu-group-title { display: inline-block; padding: 0.5rem 1rem; cursor: default; user-select: none; }
+      
+      /* ========== MOBILE SUBMENU STYLES ========== */
+      @media (max-width: 768px) {
+        .nav-menu .sub-menu, nav .sub-menu, .navbar .sub-menu, #navMenu .sub-menu { position: static !important; transform: none !important; box-shadow: none !important; background: transparent !important; max-height: 0; overflow: hidden; opacity: 0; visibility: hidden; transition: max-height 0.3s ease, opacity 0.3s ease; padding: 0 !important; border-radius: 0 !important; }
+        .sub-menu.mobile-expanded { max-height: 500px !important; opacity: 1 !important; visibility: visible !important; padding: 8px 0 8px 16px !important; }
+        [dir="rtl"] .sub-menu.mobile-expanded, html[lang="he"] .sub-menu.mobile-expanded { padding: 8px 16px 8px 0 !important; }
+        /* Disable hover behavior on mobile */
+        .nav-menu li:hover > .sub-menu, nav li:hover > .sub-menu, .navbar li:hover > .sub-menu, #navMenu li:hover > .sub-menu { opacity: 0; visibility: hidden; pointer-events: none; }
+        .nav-menu li > .sub-menu.mobile-expanded, nav li > .sub-menu.mobile-expanded, .navbar li > .sub-menu.mobile-expanded, #navMenu li > .sub-menu.mobile-expanded { opacity: 1 !important; visibility: visible !important; pointer-events: auto !important; }
+        .nav-menu li:has(.sub-menu), nav li:has(.sub-menu), .navbar li:has(.sub-menu), #navMenu li:has(.sub-menu) { display: flex !important; flex-wrap: wrap !important; align-items: center !important; }
+        .nav-menu li:has(.sub-menu) > a, nav li:has(.sub-menu) > a, .navbar li:has(.sub-menu) > a, #navMenu li:has(.sub-menu) > a { flex: 1 !important; }
+        .nav-menu li:has(.sub-menu) > a [class*="chevron"], .nav-menu li:has(.sub-menu) > a [class*="arrow"], .nav-menu li:has(.sub-menu) > a .fa-chevron-down, .nav-menu li:has(.sub-menu) > a .fa-angle-down, nav li:has(.sub-menu) > a [class*="chevron"], nav li:has(.sub-menu) > a [class*="arrow"], #navMenu li:has(.sub-menu) > a [class*="chevron"], #navMenu li:has(.sub-menu) > a [class*="arrow"] { display: none !important; visibility: hidden !important; }
+        .mobile-submenu-toggle { display: flex !important; align-items: center !important; justify-content: center !important; width: 44px !important; height: 44px !important; background: transparent !important; border: none !important; cursor: pointer !important; }
+        .mobile-submenu-toggle::after { content: '' !important; width: 0 !important; height: 0 !important; border-left: 6px solid transparent !important; border-right: 6px solid transparent !important; border-top: 7px solid currentColor !important; transition: transform 0.3s ease !important; }
+        .mobile-submenu-toggle.expanded::after { transform: rotate(180deg) !important; }
+        .nav-menu li:has(.sub-menu) > .sub-menu, nav li:has(.sub-menu) > .sub-menu { flex-basis: 100% !important; width: 100% !important; }
+        .sub-menu a { padding: 10px 0 !important; display: block !important; }
+        .nav-menu li:has(.sub-menu) > .menu-group-title, nav li:has(.sub-menu) > .menu-group-title, .navbar li:has(.sub-menu) > .menu-group-title, #navMenu li:has(.sub-menu) > .menu-group-title { flex: 1 !important; }
+      }
+      @media (min-width: 769px) { .mobile-submenu-toggle { display: none !important; } }
+    </style>
+</head>
+<body>
+
+    <div class="mobile-search-panel" id="mobile-search-panel">
+      <div class="search-wrapper">
+        <input type="text" id="mobile-search-input" placeholder="Search products..." autocomplete="off">
+        <button class="search-submit" id="mobile-search-submit" title="Search">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+        </button>
+        <button class="close-search" id="close-mobile-search">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div class="search-results" id="mobile-search-results"></div>
+    </div>
+  
+<script>window.ZAPPY_WEBSITE_ID = "8c3ee0ef-7f33-47ae-8590-4a6e9e5e824f";window.ZAPPY_API_BASE = (window.location.pathname.includes('/preview') ? "https://api.zappy5.com" : "https://api.zappy5.com");</script>
+  <nav class="navbar">
+  <button class="mobile-toggle" id="mobileToggle" aria-label="Menu">
+    <svg class="hamburger-icon" width="24" height="24" viewBox="0 0 24 24" fill="none">
+      <path d="M3 12h18M3 6h18M3 18h18" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
+    </svg>
+    <svg class="close-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" style="display:none;">
+      <path d="M18 6L6 18M6 6l12 12" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
+    </svg>
+  </button>
+  
+  <button class="phone-header-btn" aria-label="Call">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+      <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+    </svg>
+  </button>
+  
+  <div class="nav-container">
+    <div class="nav-brand">
+      <a href="/" class="logo-link">
+        <img src="/assets/business-logo.webp" alt="السيد الاغضل" class="logo" />
+      </a>
+    </div>
+    
+    <ul class="nav-menu" id="navMenu">
+
+    <li class="menu-item-has-children zappy-products-dropdown">
+      <a href="/products">
+        Products
+        <svg class="dropdown-arrow" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M6 9l6 6 6-6"></path>
+        </svg>
+      </a>
+      <ul class="sub-menu" id="zappy-nav-category-links">
+        <li><a href="/products">All Products</a></li>
+        <!-- Categories will be loaded dynamically -->
+      </ul>
+    </li>
+  <li><a href="/packages">Packages</a></li><li><a href="/gallery">Gallery</a></li><li><a href="/contact">Contact</a></li></ul><div class="nav-ecommerce-icons nav-icons-left"><div class="nav-search-box">
+    <input type="text" class="nav-search-input" id="nav-search-input" placeholder="Search products..." autocomplete="off">
+    <button class="nav-search-btn" id="nav-search-btn" title="Search">
+      <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+    </button>
+    <div class="nav-search-results" id="nav-search-results"></div>
+  </div></div><div class="nav-ecommerce-icons nav-icons-right"><button class="nav-search-toggle" id="mobile-search-toggle" title="Search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg></button></div>
+    
+    
+  </div>
+</nav>
+
+    <nav class="zappy-catalog-menu ltr" id="zappy-catalog-menu" dir="ltr">
+      <div class="catalog-menu-container">
+        <a href="/products" class="catalog-menu-item catalog-menu-all">All Products</a>
+        <div class="catalog-menu-categories" id="zappy-category-links">
+          <!-- Categories will be loaded dynamically -->
+        </div>
+      </div>
+    </nav>
+  
+  
+  <main>
+    <section class="gallery-page-intro-section" data-layout-spec="Gallery-page-intro">
+  <div class="gallery-page-intro-container">
+    <div class="gallery-page-intro-text-content">
+      <h1>Gallery</h1>
+      <p>Bright details, real smiles, and setups that photograph beautifully in natural light.</p>
+    </div>
+    <div class="gallery-page-intro-image-wrapper">
+      <div class="gallery-page-intro-image-frame">
+        <img data-placeholder="gallery-page-intro-image-1" data-context="A bright, elegant event setup photograph showing a beautifully decorated table with flowers, candles, and elegant place settings in natural daylight. The scene captures genuine moments of celebration with warm, inviting lighting that showcases attention to detail. Professional event photography style for an upscale events management company." width="1200" height="600" src="/assets/site-gallery-page-intro-image-1.webp" alt="Elegant event setup with beautiful natural lighting and detailed decorations">
+      </div>
+    </div>
+  </div>
+  <div class="gallery-page-intro-divider-wrapper">
+    <svg data-no-icon-edit="true" aria-hidden="true" viewBox="0 0 1200 60" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M0,60 L0,30 Q20,25 40,30 T80,30 Q100,25 120,30 T160,30 Q180,25 200,30 T240,30 Q260,25 280,30 T320,30 Q340,25 360,30 T400,30 Q420,25 440,30 T480,30 Q500,25 520,30 T560,30 Q580,25 600,30 T640,30 Q660,25 680,30 T720,30 Q740,25 760,30 T800,30 Q820,25 840,30 T880,30 Q900,25 920,30 T960,30 Q980,25 1000,30 T1040,30 Q1060,25 1080,30 T1120,30 Q1140,25 1160,30 T1200,30 L1200,60 Z" fill="#0B3A86"></path>
+    </svg>
+  </div>
+</section>
+
+<section class="gallery-showcase-section" data-layout-spec="Gallery-showcase">
+  <div class="gallery-showcase-container">
+    <div class="gallery-showcase-header">
+      <h2>Recent setups</h2>
+      <p>A selection of birthdays, date nights, and small celebrations.</p>
+    </div>
+    
+    <div class="gallery-showcase-grid">
+      <div class="gallery-showcase-item">
+        <img data-placeholder="gallery-showcase-image-1" data-context="Elegant birthday party setup with balloon arch in gold and white, modern table settings, professional event photography" width="600" height="400" src="/assets/site-gallery-showcase-image-1.webp" alt="Birthday party setup with elegant balloon decorations" data-element-type="icon" data-icon-type="image">
+      </div>
+      
+      <div class="gallery-showcase-item">
+        <img data-placeholder="gallery-showcase-image-2" data-context="Romantic date night setup with candles, rose petals, intimate dining table for two, warm ambient lighting" width="600" height="400" src="/assets/site-gallery-showcase-image-2.webp" alt="Romantic date night table setting with candles" data-element-type="icon" data-icon-type="image">
+      </div>
+      
+      <div class="gallery-showcase-item">
+        <img data-placeholder="gallery-showcase-image-3" data-context="Small celebration party with colorful decorations, dessert table, festive atmosphere, professional event setup" width="600" height="400" src="/assets/site-gallery-showcase-image-3.webp" alt="Colorful celebration party dessert table" data-element-type="icon" data-icon-type="image">
+      </div>
+      
+      <div class="gallery-showcase-item">
+        <img data-placeholder="gallery-showcase-image-4" data-context="Children's birthday party with themed decorations, balloons, cake table, bright and cheerful setup" width="600" height="400" src="/assets/site-gallery-showcase-image-4.webp" alt="Children's themed birthday party decorations" data-element-type="icon" data-icon-type="image">
+      </div>
+      
+      <div class="gallery-showcase-item">
+        <img data-placeholder="gallery-showcase-image-5" data-context="Elegant anniversary celebration setup with floral centerpieces, sophisticated table arrangements, soft lighting" width="600" height="400" src="/assets/site-gallery-showcase-image-5.webp" alt="Anniversary celebration with elegant floral arrangements" data-element-type="icon" data-icon-type="image">
+      </div>
+      
+      <div class="gallery-showcase-item">
+        <img data-placeholder="gallery-showcase-image-6" data-context="Outdoor garden party setup with fairy lights, rustic decorations, natural setting, evening atmosphere" width="600" height="400" src="/assets/site-gallery-showcase-image-6.webp" alt="Outdoor garden party with fairy lights" data-element-type="icon" data-icon-type="image">
+      </div>
+      
+      <div class="gallery-showcase-item">
+        <img data-placeholder="gallery-showcase-image-7" data-context="Modern minimalist birthday setup with geometric decorations, monochrome color scheme, clean aesthetic" width="600" height="400" src="/assets/site-gallery-showcase-image-7.webp" alt="Minimalist birthday party with geometric decorations" data-element-type="icon" data-icon-type="image">
+      </div>
+      
+      <div class="gallery-showcase-item">
+        <img data-placeholder="gallery-showcase-image-8" data-context="Intimate dinner party setup with elegant table settings, wine glasses, sophisticated ambiance" width="600" height="400" src="/assets/site-gallery-showcase-image-8.webp" alt="Intimate dinner party elegant table setting" data-element-type="icon" data-icon-type="image">
+      </div>
+      
+      <div class="gallery-showcase-item">
+        <img data-placeholder="gallery-showcase-image-9" data-context="Tropical themed celebration with palm leaves, vibrant colors, exotic decorations, summer party vibe" width="600" height="400" src="/assets/site-gallery-showcase-image-9.webp" alt="Tropical themed party with vibrant decorations" data-element-type="icon" data-icon-type="image">
+      </div>
+      
+      <div class="gallery-showcase-item">
+        <img data-placeholder="gallery-showcase-image-10" data-context="Luxury wedding reception setup with crystal chandeliers, white roses, gold accents, grand celebration" width="600" height="400" src="/assets/site-gallery-showcase-image-10.webp" alt="Luxury wedding reception with crystal decorations" data-element-type="icon" data-icon-type="image">
+      </div>
+      
+      <div class="gallery-showcase-item">
+        <img data-placeholder="gallery-showcase-image-11" data-context="Cozy winter celebration with warm lighting, evergreen decorations, festive atmosphere, intimate gathering" width="600" height="400" src="/assets/site-gallery-showcase-image-11.webp" alt="Cozy winter celebration with warm decorations" data-element-type="icon" data-icon-type="image">
+      </div>
+      
+      <div class="gallery-showcase-item">
+        <img data-placeholder="gallery-showcase-image-12" data-context="Bohemian style outdoor event with macrame decorations, natural textures, relaxed atmosphere, sunset lighting" width="600" height="400" src="/assets/site-gallery-showcase-image-12.webp" alt="Bohemian outdoor event with natural decorations" data-element-type="icon" data-icon-type="image">
+      </div>
+    </div>
+  </div>
+  
+  <div class="gallery-showcase-divider-wrapper">
+    <svg data-no-icon-edit="true" aria-hidden="true" viewBox="0 0 1200 60" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M0,60 L0,0 L1200,30 L1200,60 Z" fill="#FAF8F4"></path>
+    </svg>
+  </div>
+</section>
+
+<section class="gallery-style-tiles-section" data-layout-spec="Gallery-style-tiles">
+  <div class="gallery-style-tiles-container">
+    <h2 class="gallery-style-tiles-heading">Popular Looks</h2>
+    
+    <div class="gallery-style-tiles-grid">
+      <!-- Tile 1: Classic Blue & White -->
+      <article class="gallery-style-tile">
+        <div class="gallery-style-tile-image-wrapper">
+          <img data-placeholder="gallery-style-tiles-image-1" data-context="Elegant event setup with classic blue and white color scheme, featuring blue tablecloths, white chair covers, blue and white floral centerpieces, sophisticated table settings with silver accents, formal dinner arrangement for events management business" width="600" height="400" src="/assets/site-gallery-style-tiles-image-1.webp" alt="Classic Blue and White Event Setup">
+        </div>
+        <div class="gallery-style-tile-content">
+          <h3 class="gallery-style-tile-title">Classic Blue &amp; White</h3>
+          <p class="gallery-style-tile-description">Timeless elegance for formal celebrations. Perfect for corporate galas, weddings, and milestone anniversaries.</p>
+        </div>
+      </article>
+
+      <!-- Tile 2: Warm Coral Celebration -->
+      <article class="gallery-style-tile">
+        <div class="gallery-style-tile-image-wrapper">
+          <img data-placeholder="gallery-style-tiles-image-2" data-context="Vibrant warm coral themed event decoration with coral-colored linens, peach and coral flower arrangements, gold accents, romantic lighting, perfect for celebrations and birthday parties for events management business" width="600" height="400" src="/assets/site-gallery-style-tiles-image-2.webp" alt="Warm Coral Celebration Event Setup">
+        </div>
+        <div class="gallery-style-tile-content">
+          <h3 class="gallery-style-tile-title">Warm Coral Celebration</h3>
+          <p class="gallery-style-tile-description">Vibrant and joyful atmosphere for birthdays and engagements. Brings warmth and energy to any gathering.</p>
+        </div>
+      </article>
+
+      <!-- Tile 3: Garden Greens -->
+      <article class="gallery-style-tile">
+      <div class="gallery-style-tile-image-wrapper">
+          <img data-placeholder="gallery-style-tiles-image-3" data-context="Natural garden-themed event with lush greenery, botanical decorations, sage green and emerald accents, wooden elements, organic floral arrangements with ferns and eucalyptus, outdoor garden party setup for events management business" width="600" height="400" src="/assets/site-gallery-style-tiles-image-3.webp" alt="Garden Greens Event Setup">
+        </div>
+        <div class="gallery-style-tile-content">
+          <h3 class="gallery-style-tile-title">Garden Greens</h3>
+          <p class="gallery-style-tile-description">Fresh and natural aesthetic for outdoor events. Ideal for spring celebrations, garden parties, and eco-conscious gatherings.</p>
+        </div>
+      </article>
+
+      <!-- Tile 4: Minimal Candlelight -->
+      <article class="gallery-style-tile">
+        <div class="gallery-style-tile-image-wrapper">
+          <img data-placeholder="gallery-style-tiles-image-4" data-context="Minimalist elegant event setup with abundant candlelight, white candles of varying heights, simple neutral color palette, clean modern table settings, soft ambient lighting, intimate dinner atmosphere for events management business" width="600" height="400" src="/assets/site-gallery-style-tiles-image-4.webp" alt="Minimal Candlelight Event Setup">
+        </div>
+        <div class="gallery-style-tile-content">
+          <h3 class="gallery-style-tile-title">Minimal Candlelight</h3>
+          <p class="gallery-style-tile-description">Sophisticated simplicity with ambient glow. Best suited for intimate dinners, romantic occasions, and modern celebrations.</p>
+        </div>
+      </article>
+    </div>
+  </div>
+
+  <!-- Bottom Divider: Torn Paper Edge -->
+  <div class="gallery-style-tiles-divider-wrapper">
+    <svg data-no-icon-edit="true" aria-hidden="true" viewBox="0 0 1200 80" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M0,80 L0,45 Q30,38 60,42 Q90,46 120,40 Q150,34 180,38 Q210,42 240,36 Q270,30 300,35 Q330,40 360,38 Q390,36 420,40 Q450,44 480,38 Q510,32 540,36 Q570,40 600,34 Q630,28 660,33 Q690,38 720,36 Q750,34 780,38 Q810,42 840,36 Q870,30 900,35 Q930,40 960,38 Q990,36 1020,40 Q1050,44 1080,38 Q1110,32 1140,36 Q1170,40 1200,42 L1200,80 Z" fill="var(--bg-dark)"></path>
+    </svg>
+  </div>
+</section>
+
+<section class="gallery-social-proof-section" data-layout-spec="Gallery-social-proof">
+  <div class="gallery-social-proof-container">
+    <div class="gallery-social-proof-header">
+      <h2>Loved in real homes and venues</h2>
+      <p>Polished styling, calm coordination, and photos you'll actually want to share.</p>
+    </div>
+    
+    <div class="gallery-social-proof-quotes">
+      <div class="gallery-social-proof-quote-card">
+        <svg data-element-type="icon" data-icon-type="svg" class="gallery-social-proof-quote-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M9.135 9.273c-.933.467-1.4 1.4-1.4 2.8 0 1.167.467 2.1 1.4 2.8.933.7 2.1 1.05 3.5 1.05V18.2c-1.867 0-3.5-.583-4.9-1.75-1.4-1.167-2.1-2.8-2.1-4.9 0-2.1.7-3.733 2.1-4.9C9.135 5.483 10.768 4.9 12.635 4.9v2.277c-1.4 0-2.567.35-3.5 1.05-.933.7-1.4 1.633-1.4 2.8 0 1.167.467 2.1 1.4 2.8z" fill="currentColor"></path>
+          <path d="M16.435 9.273c-.933.467-1.4 1.4-1.4 2.8 0 1.167.467 2.1 1.4 2.8.933.7 2.1 1.05 3.5 1.05V18.2c-1.867 0-3.5-.583-4.9-1.75-1.4-1.167-2.1-2.8-2.1-4.9 0-2.1.7-3.733 2.1-4.9 1.4-1.167 3.033-1.75 4.9-1.75v2.277c-1.4 0-2.567.35-3.5 1.05-.933.7-1.4 1.633-1.4 2.8 0 1.167.467 2.1 1.4 2.8z" fill="currentColor"></path>
+        </svg>
+        <h3>So easy to trust</h3>
+        <p>Every detail handled with care. We felt confident from the first call to the final moment.</p>
+      </div>
+      
+      <div class="gallery-social-proof-quote-card">
+        <svg data-element-type="icon" data-icon-type="svg" class="gallery-social-proof-quote-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M9.135 9.273c-.933.467-1.4 1.4-1.4 2.8 0 1.167.467 2.1 1.4 2.8.933.7 2.1 1.05 3.5 1.05V18.2c-1.867 0-3.5-.583-4.9-1.75-1.4-1.167-2.1-2.8-2.1-4.9 0-2.1.7-3.733 2.1-4.9C9.135 5.483 10.768 4.9 12.635 4.9v2.277c-1.4 0-2.567.35-3.5 1.05-.933.7-1.4 1.633-1.4 2.8 0 1.167.467 2.1 1.4 2.8z" fill="currentColor"></path>
+          <path d="M16.435 9.273c-.933.467-1.4 1.4-1.4 2.8 0 1.167.467 2.1 1.4 2.8.933.7 2.1 1.05 3.5 1.05V18.2c-1.867 0-3.5-.583-4.9-1.75-1.4-1.167-2.1-2.8-2.1-4.9 0-2.1.7-3.733 2.1-4.9 1.4-1.167 3.033-1.75 4.9-1.75v2.277c-1.4 0-2.567.35-3.5 1.05-.933.7-1.4 1.633-1.4 2.8 0 1.167.467 2.1 1.4 2.8z" fill="currentColor"></path>
+        </svg>
+        <h3>Beautiful and punctual</h3>
+        <p>The setup was stunning and everything started right on time. Our guests couldn't stop complimenting the atmosphere.</p>
+      </div>
+      
+      <div class="gallery-social-proof-quote-card">
+        <svg data-element-type="icon" data-icon-type="svg" class="gallery-social-proof-quote-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M9.135 9.273c-.933.467-1.4 1.4-1.4 2.8 0 1.167.467 2.1 1.4 2.8.933.7 2.1 1.05 3.5 1.05V18.2c-1.867 0-3.5-.583-4.9-1.75-1.4-1.167-2.1-2.8-2.1-4.9 0-2.1.7-3.733 2.1-4.9C9.135 5.483 10.768 4.9 12.635 4.9v2.277c-1.4 0-2.567.35-3.5 1.05-.933.7-1.4 1.633-1.4 2.8 0 1.167.467 2.1 1.4 2.8z" fill="currentColor"></path>
+          <path d="M16.435 9.273c-.933.467-1.4 1.4-1.4 2.8 0 1.167.467 2.1 1.4 2.8.933.7 2.1 1.05 3.5 1.05V18.2c-1.867 0-3.5-.583-4.9-1.75-1.4-1.167-2.1-2.8-2.1-4.9 0-2.1.7-3.733 2.1-4.9 1.4-1.167 3.033-1.75 4.9-1.75v2.277c-1.4 0-2.567.35-3.5 1.05-.933.7-1.4 1.633-1.4 2.8 0 1.167.467 2.1 1.4 2.8z" fill="currentColor"></path>
+        </svg>
+        <h3>Worth every minute</h3>
+        <p>Planning was seamless and the birthday reminder app for teens made coordination effortless. Highly recommend for stress-free celebrations.</p>
+      </div>
+    </div>
+    
+    <div class="gallery-social-proof-cta">
+      <a href="/contact" class="gallery-social-proof-btn">Ask about your date</a>
+    </div>
+  </div>
+</section>
+  </main>
+  
+  <footer class="site-footer">
+  <div class="footer-container">
+    <div class="footer-content">
+      <div class="footer-column footer-about">
+        <img src="/assets/business-logo.webp" alt="السيد الاغضل" class="logo" />
+        <p class="footer-description">نقدم خدمات تنظيم الفعاليات والمناسبات الخاصة بأعلى مستوى من الاحترافية والإبداع</p>
+        <div class="social-links">
+          <a href="[facebook_handle]" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+          <a href="[instagram_handle]" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+          <a href="[whatsapp_handle]" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+        </div>
+      </div>
+      
+      <div class="footer-column footer-links">
+        <h3 class="footer-heading">روابط سريعة</h3>
+        <ul class="footer-menu">
+          <li><a href="/packages">الباقات</a></li>
+          <li><a href="/gallery">المعرض</a></li>
+          <li><a href="/contact">اتصل بنا</a></li>
+        </ul>
+      </div>
+      
+      <div class="footer-column footer-contact">
+        <h3 class="footer-heading">تواصل معنا</h3>
+        <ul class="contact-info">
+          <li>
+            <i class="fas fa-envelope"></i>
+            <a href="mailto:[business_email]">[business_email]</a>
+          </li>
+          <li>
+            <i class="fas fa-phone"></i>
+            <a href="tel:[business_phone]">[business_phone]</a>
+          </li>
+          <li><a href="/"><i class="fas fa-map-marker-alt"></i>
+            <span>[business_address]</span></a></li>
+        </ul>
+      </div>
+      
+      <div class="footer-column footer-legal">
+        <h3 class="footer-heading">معلومات قانونية</h3>
+        <ul class="footer-menu">
+          <li><a href="/privacy">سياسة الخصوصية</a></li>
+          <li><a href="/terms">الشروط والأحكام</a><span class="separator">|</span>
+            <a href="/return-policy" aria-label="Return Policy">
+              Return Policy
+            </a></li>
+          <li><a href="/accessibility">إمكانية الوصول</a></li>
+        </ul>
+      </div>
+    </div>
+    
+    <div class="footer-bottom">
+      <p class="copyright">© 2026 السيد الاغضل. All rights reserved.</p>
+      <a href="https://zappy5.com" target="_blank" class="zappy-attribution">Generated by Zappy</a>
+    </div>
+  </div>
+</footer>
+  
+  <a href="https://wa.me/[whatsapp_handle]" class="whatsapp-float" aria-label="WhatsApp">
+    <i class="fab fa-whatsapp"></i>
+  </a>
+  
+  <script src="/script.js"></script>
+
+    <div data-integration="accessibility:toolbar"></div>
+
+    <script id="zappy-mobile-submenu-script">
+    (function() {
+      function initMobileSubmenuToggles() {
+        if (window.innerWidth > 768) {
+          document.querySelectorAll('.mobile-submenu-toggle').forEach(function(btn) { btn.remove(); });
+          document.querySelectorAll('.sub-menu.mobile-expanded').forEach(function(menu) { menu.classList.remove('mobile-expanded'); });
+          return;
+        }
+        var items = document.querySelectorAll('.nav-menu li:has(.sub-menu), nav li:has(.sub-menu), .navbar li:has(.sub-menu), #navMenu li:has(.sub-menu)');
+        items.forEach(function(li) {
+          if (li.querySelector('.mobile-submenu-toggle')) return;
+          var submenu = li.querySelector('.sub-menu');
+          var parentLink = li.querySelector(':scope > a');
+          if (!submenu || !parentLink) return;
+          var toggleBtn = document.createElement('button');
+          toggleBtn.className = 'mobile-submenu-toggle';
+          toggleBtn.setAttribute('aria-label', 'Toggle submenu');
+          toggleBtn.setAttribute('type', 'button');
+          parentLink.insertAdjacentElement('afterend', toggleBtn);
+          toggleBtn.addEventListener('click', function(e) {
+            e.preventDefault(); e.stopPropagation();
+            document.querySelectorAll('.sub-menu.mobile-expanded').forEach(function(menu) {
+              if (menu !== submenu) { menu.classList.remove('mobile-expanded'); var t = menu.parentElement.querySelector('.mobile-submenu-toggle'); if(t) t.classList.remove('expanded'); }
+            });
+            submenu.classList.toggle('mobile-expanded');
+            toggleBtn.classList.toggle('expanded');
+          });
+        });
+      }
+      if (document.readyState === 'loading') { document.addEventListener('DOMContentLoaded', initMobileSubmenuToggles); }
+      else { initMobileSubmenuToggles(); }
+      var resizeTimer; window.addEventListener('resize', function() { clearTimeout(resizeTimer); resizeTimer = setTimeout(initMobileSubmenuToggles, 250); });
+      // Re-initialize when mobile menu becomes visible (MutationObserver)
+      var observer = new MutationObserver(function(mutations) {
+        mutations.forEach(function(mutation) {
+          if (mutation.type === 'attributes') {
+            var target = mutation.target;
+            if (target.classList && (target.classList.contains('active') || target.classList.contains('open'))) {
+              setTimeout(initMobileSubmenuToggles, 100);
+            }
+          }
+        });
+      });
+      setTimeout(function() {
+        document.querySelectorAll('.mobile-menu, .nav-menu, #navMenu, nav').forEach(function(menu) {
+          observer.observe(menu, { attributes: true, attributeFilter: ['class', 'style'] });
+        });
+      }, 500);
+    })();
+    </script>
+</body></html>

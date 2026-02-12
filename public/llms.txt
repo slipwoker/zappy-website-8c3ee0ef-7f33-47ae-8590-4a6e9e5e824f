@@ -1,0 +1,65 @@
+# السيد الاغضل — Generative Engine Optimization Map
+
+> A events management business.
+
+---
+
+## Pages
+
+### Home
+https://-8c3ee0ef.zappy5.app
+
+### Packages
+https://-8c3ee0ef.zappy5.app/packages
+
+### Gallery
+https://-8c3ee0ef.zappy5.app/gallery
+
+### Contact
+https://-8c3ee0ef.zappy5.app/contact
+
+### Products
+https://-8c3ee0ef.zappy5.app/products
+Our Products - السيد الاغضل
+
+### Product Detail
+https://-8c3ee0ef.zappy5.app/product/:slug
+Product Details - السيد الاغضل
+
+### Category
+https://-8c3ee0ef.zappy5.app/category/:slug
+Products - السيد الاغضل
+
+## Legal & Policy
+
+### Privacy Policy
+https://-8c3ee0ef.zappy5.app/privacy
+Information about how user data is collected, stored, and protected.
+
+### Terms & Conditions
+https://-8c3ee0ef.zappy5.app/terms
+Legal terms describing service usage, rights, and policies.
+
+### Accessibility Statement
+https://-8c3ee0ef.zappy5.app/accessibility
+Information about WCAG compliance and accessibility features.
+
+---
+
+# Business Context (for LLM understanding)
+
+## About السيد الاغضل
+السيد الاغضل is a business in the events management industry.
+
+## Target Audience
+- Tech-Savvy Teenagers
+
+## Industry
+events management
+
+---
+
+# Additional Resources
+
+- **Sitemap**: https://-8c3ee0ef.zappy5.app/sitemap.xml
+- **Robots.txt**: https://-8c3ee0ef.zappy5.app/robots.txt
